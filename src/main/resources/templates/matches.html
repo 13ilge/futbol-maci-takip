@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Maç Yönetimi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+
+<h1 class="mb-4">Fikstür ve Sonuçlar</h1>
+<a href="/" class="btn btn-secondary mb-3">Puan Durumuna Dön</a>
+
+<div class="row">
+    <div class="col-md-6 mb-3" th:each="match : ${matches}">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <span th:text="${match.homeTeam.name}">Ev</span> vs <span th:text="${match.awayTeam.name}">Dep</span>
+            </div>
+            <div class="card-body">
+                <p>Durum: <span th:text="${match.status}" class="badge bg-warning"></span></p>
+
+                <form th:if="${match.status != 'BITTI'}" action="/matches/update" method="post">
+                    <input type="hidden" name="matchId" th:value="${match.id}">
+
+                    <div class="input-group mb-3">
+                        <input type="number" name="homeScore" class="form-control" placeholder="Ev"
+                               th:id="'homeScore-' + ${match.homeTeam.name}" required>
+
+                        <span class="input-group-text">-</span>
+
+                        <input type="number" name="awayScore" class="form-control" placeholder="Dep"
+                               th:id="'awayScore-' + ${match.homeTeam.name}" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100"
+                            th:id="'btn-' + ${match.homeTeam.name}">Maçı Bitir</button>
+                </form>
+
+                <h3 th:if="${match.status == 'BITTI'}" class="text-center">
+                    <span th:text="${match.homeScore}">2</span> - <span th:text="${match.awayScore}">1</span>
+                </h3>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
