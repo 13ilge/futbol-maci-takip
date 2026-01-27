@@ -52,7 +52,7 @@ class MatchServiceTest {
             matchService.finishMatch(matchId, -1, 2);
         });
 
-        assertEquals("Skorrrrrr negatif olamaz!", exception.getMessage());
+        assertEquals("Skor negatif olamaz!", exception.getMessage());
 
         verify(matchRepository, never()).save(any(Match.class));
     }

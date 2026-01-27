@@ -63,6 +63,6 @@ class MatchIntegrationTest {
         boolean matchFound = matches.stream()
                 .anyMatch(m -> m.getHomeTeam().getName().equals("Entegrasyon Spor"));
 
-        assertTrue(matchFound, "Veritabanına eklenen maç bulunamadı!");
+        assertTrue(matchFound, "Veritabanınaaaaaaa eklenen maç bulunamadı!");
     }
 }
